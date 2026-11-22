@@ -360,7 +360,33 @@ For privacy or data deletion requests:
 
 - Brand: LaphedusApp
 - Developer: Laphedus
-- Email: laphedusapp@gmail.com`;
+- Email: laphedusapp@gmail.com
+
+12. Optional Weather and Step Counter Features — Supplement added 22 November 2026
+
+This supplement explains the weather and step counter features where available in your app version. It supplements the general storage, permissions, third-party processing and deletion statements above for these features. The other provisions of this policy remain unchanged.
+
+Weather
+- You may choose a city or request a one-time device location. The weather feature requests approximate location access only when you choose to use device location; choosing a city does not require granting that permission. The weather feature does not continuously track your position or request background location access.
+- City search uses Android's Geocoder service. Depending on the device and provider, the search text may be processed by the device's geocoding service to return matching places.
+- Forecast requests send the selected place's latitude and longitude, rounded to two decimal places, to MET Norway over HTTPS. This rounding describes the transmitted format and is not a guarantee of anonymity. If another app feature has already received precise location permission, Android may also return a finer position for the weather request. Weather does not itself request that precise permission; rounding to two decimals does not guarantee that the data always qualifies as approximate location. With the current direct connection, MET Norway also receives your IP address and may retain IP addresses and request coordinates in its access logs in Oslo, Norway, under its own privacy practices. These weather transfers are additional to the payment and analytics processing described above; the general third-party statements above do not exclude them.
+- The selected place, saved coordinates, temperature unit and cached forecast are stored in the app's local storage. They are used to provide the weather feature, not sent as location parameters to our analytics events. No weather location history is maintained. Depending on the app version, Android settings and device backup provider, saved weather preferences may also be included in system backup or device transfer; local storage does not itself mean that system backup is excluded.
+- Use the weather settings' saved-place clearing control to remove the app's saved weather place, preferences and forecast cache. Revoking location permission prevents further device-location access but does not automatically delete a previously saved place or prevent forecasts for that saved place. Clear the saved place if you no longer want requests for it. Local clearing does not erase MET Norway's existing logs or independently managed backup copies.
+- Weather data source: MET Norway, Locationforecast 2.0. Licence: CC BY 4.0. Temperatures are rounded and weather conditions are shown with app-specific icons. Forecasts are model predictions, not live sensor measurements.
+  Data source: https://www.met.no/en
+  Licence: https://creativecommons.org/licenses/by/4.0/
+  Provider terms: https://docs.api.met.no/doc/TermsOfService.html
+  Provider privacy information: https://www.met.no/en/About-us/privacy
+
+Step counter
+- When you enable step counting, the app uses Android's physical activity permission and the phone's hardware step-counter sensor to record steps and display your daily count, chosen goal and activity summaries. A supported sensor is required. This feature does not use GPS, Health Connect or Google Fit.
+- Counting can continue while the app screen is closed through an Android health foreground service. Counting may also be controlled by optional automation rules you configure. Previously enabled counting may be restored after a device restart or app update when Android permits. App notification permission is used for the ongoing counting notification and pause control; it is separate from notification-listener access. You can start or pause counting from step details and revoke physical activity permission in Android settings.
+- Step records, daily totals, the goal and technical sensor state are stored locally. The step counter does not upload these records to the developer, MET Norway, Firebase Analytics or RevenueCat. This does not remove the app's general analytics and purchase processing described above.
+- Up to 35 dated daily records are retained, with the latest seven calendar days displayed in the interface. Days without records are distinguished from measured zero; partial records may affect totals and averages. This record-count limit is not a promise that every record is erased exactly 35 calendar days after creation.
+- Step data is excluded from the app's configured Android cloud-backup and device-transfer rules. In step details, Records deletion stops counting and removes stored step records, the daily goal and saved step-counter state. Pausing counting or revoking permission does not itself delete historical records.
+- The step counter is for general activity information. Dynamic Pill is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Consult a healthcare professional for medical advice, diagnosis or treatment. Sensor batching, restarts, clock changes and power restrictions can cause incomplete or delayed records. A goal is a personal preference, not a medical recommendation.
+
+For questions about these features, privacy rights or provider records, contact laphedusapp@gmail.com. Requests concerning independently held third-party records may also need to be addressed to that provider under its own procedures.`;
       setPreContent(contentEl, dynamicPillPrivacy, 'defaultPrivacy');
       if (appNameEl) appNameEl.textContent = 'Dynamic Pill';
     }
@@ -381,7 +407,12 @@ Dynamic Pill does not require a user account and does not store your notificatio
 - Limited product analytics events processed by Firebase Analytics follow Google/Firebase retention rules.
 
 3. Support & Privacy Requests
-- For privacy or data deletion assistance, email laphedusapp@gmail.com.`;
+- For privacy or data deletion assistance, email laphedusapp@gmail.com.
+
+4. Weather and Step Counter Records — Supplement added 22 November 2026
+- Weather: use the saved-place clearing control in weather settings to remove the saved place, coordinates, preferences and cached forecast from the app. Revoking location permission alone does not delete the saved place. Clearing local data does not erase MET Norway's existing IP/coordinate logs or independently managed backup copies. Provider information: https://www.met.no/en/About-us/privacy
+- Steps: use Records deletion in step details to stop counting and delete the stored step records, daily goal and saved step-counter state. Pausing counting or revoking physical activity permission does not delete existing records. Step records are local, are not uploaded by the step counter and are excluded from the app's configured Android cloud-backup and device-transfer rules.
+- Clearing Android app storage also removes these local app records. Weather preferences may be subject to Android/device backup behavior, depending on the app version and settings. Contact laphedusapp@gmail.com if you need help with local deletion or a privacy request. These controls do not cancel a store subscription or remove separate billing/analytics records described above.`;
       setPreContent(contentEl, dynamicPillDeletion, 'defaultDeletion');
       if (appNameEl) appNameEl.textContent = 'Dynamic Pill';
     }
