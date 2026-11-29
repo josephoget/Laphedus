@@ -265,7 +265,7 @@ After Deletion
     if (isPrivacy) {
       document.title = 'Privacy Policy | Dynamic Pill';
       const dynamicPillPrivacy = `Dynamic Pill Privacy Policy
-Last updated: 21.05.2026
+Last updated: 29 November 2026
 
 Dynamic Pill is a helper app that places a capsule-like interface at the top of Android devices and shows features such as media, notifications, connection status, battery, lock state, gestures, and selected quick controls. This policy explains which data the app may process on-device, which data stays local, and in which limited cases third-party payment and analytics infrastructure may be contacted.
 
@@ -386,6 +386,13 @@ Step counter
 - Step data is excluded from the app's configured Android cloud-backup and device-transfer rules. In step details, Records deletion stops counting and removes stored step records, the daily goal and saved step-counter state. Pausing counting or revoking permission does not itself delete historical records.
 - The step counter is for general activity information. Dynamic Pill is not a medical device and does not diagnose, treat, cure or prevent any medical condition. Consult a healthcare professional for medical advice, diagnosis or treatment. Sensor batching, restarts, clock changes and power restrictions can cause incomplete or delayed records. A goal is a personal preference, not a medical recommendation.
 
+13. Optional Location Automations
+If you enable a rule for a place you choose, Dynamic Pill uses precise location and background location access to detect when you enter or leave that area, including while the screen is off. Android may report these changes with a delay.
+
+The app stores the area coordinates and rule settings on your device and excludes them from automatic app backups. It does not send these coordinates to the developer or keep a route history. Rules you copy or export can include the coordinates, so review them before sharing.
+
+To stop monitoring an area, disable all rules that use it. You can also revoke location access in Android settings.
+
 For questions about these features, privacy rights or provider records, contact laphedusapp@gmail.com. Requests concerning independently held third-party records may also need to be addressed to that provider under its own procedures.`;
       setPreContent(contentEl, dynamicPillPrivacy, 'defaultPrivacy');
       if (appNameEl) appNameEl.textContent = 'Dynamic Pill';
@@ -394,7 +401,7 @@ For questions about these features, privacy rights or provider records, contact 
     if (isDeletion) {
       document.title = 'Data Deletion | Dynamic Pill - Laphedus';
       const dynamicPillDeletion = `Dynamic Pill - Data Deletion
-Last updated: 11 November 2026
+Last updated: 22 November 2026
 Developer: Laphedus (laphedusapp@gmail.com)
 
 Dynamic Pill does not require a user account and does not store your notification text, typed content, or installed app lists in a developer cloud database.

@@ -48,29 +48,17 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container hero-inner">
-        <p class="hero-eyebrow">Independent Mobile Studio</p>
-        <h1>Thoughtful mobile apps, built with care.</h1>
-        <p class="hero-lead">Simple, purposeful, and privacy-first tools crafted for iOS and Android.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#apps">Explore Apps</a>
-          <a class="btn" href="https://play.google.com/store/apps/dev?id=8741306643833691211" target="_blank" rel="noopener">Google Play &#8599;</a>
+    <section class="studio-feature" aria-labelledby="feature-title">
+      <div class="container feature-layout">
+        <div class="feature-copy">
+          <a class="feature-product" href="app.html?slug=stamper"><img src="assets/image/stamper-icon.webp" width="36" height="36" alt="">Stamper</a>
+          <h1 id="feature-title">A stamp for<br>every memory.</h1>
+          <p>Turn your photos into stamps and collect them in albums that stay on your device.</p>
+          <div class="feature-links"><a class="feature-button" href="app.html?slug=stamper">Explore Stamper</a><a href="#apps">All apps</a></div>
         </div>
-
-        <div class="hero-dock" aria-label="Published app icons">
-          <a class="dock-item" href="app.html?slug=stamper" title="Stamper">
-            <img src="assets/image/stamper-icon.webp" alt="Stamper" width="52" height="52" />
-            <span>Stamper</span>
-          </a>
-          <a class="dock-item" href="app.html?slug=dinamik-ada" title="Dynamic Pill">
-            <img src="assets/image/dynamic-pill-icon.webp" alt="Dynamic Pill" width="52" height="52" />
-            <span>Dynamic Pill</span>
-          </a>
-          <a class="dock-item" href="app.html?slug=expensly" title="Expensly">
-            <img src="assets/image/expensly-icon.webp" alt="Expensly" width="52" height="52" />
-            <span>Expensly</span>
-          </a>
+        <div class="feature-art" aria-label="Stamper app previews" role="img">
+          <img class="print secondary-print" src="assets/image/stamper-screen-2.webp" alt="">
+          <img class="print main-print" src="assets/image/stamper-screen-1.webp" alt="">
         </div>
       </div>
     </section>
@@ -79,18 +67,18 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <h2>Apps</h2>
+            <h2>Our apps</h2>
             <p class="section-desc">iOS &amp; Android portfolio</p>
           </div>
           <div id="app-filters" class="filter-tabs" role="group" aria-label="Filter apps by category"></div>
         </div>
         <div id="app-collections" aria-live="polite">
           <section class="app-group" id="published-apps">
-            <div class="app-group-head"><p class="section-kicker">Available now</p><h3>Published on Google Play</h3></div>
+            <div class="app-group-head"><h3>Published on Google Play</h3></div>
             <div id="published-app-grid" class="app-grid"></div>
           </section>
           <section class="app-group" id="unpublished-apps">
-            <div class="app-group-head"><p class="section-kicker">On the way</p><h3>In Development &amp; Not Published</h3></div>
+            <div class="app-group-head"><h3>In development</h3></div>
             <div id="unpublished-app-grid" class="app-grid"></div>
           </section>
         </div>
