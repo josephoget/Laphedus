@@ -31,13 +31,8 @@
       </div>
       <div class="header-controls">
         <nav id="site-nav" class="nav" aria-label="Primary">
-          <a href="index.html" class="active" aria-current="page">Home</a>
-          <a href="#apps">Apps</a>
-          <a href="privacy.html">Privacy</a>
-          <a href="terms.html">Terms</a>
+          <a href="index.html#apps">Apps</a>
           <a href="support.html">Support</a>
-          <a href="account-deletion.html">Account</a>
-          <a href="https://play.google.com/store/apps/dev?id=8741306643833691211" class="nav-external" target="_blank" rel="noopener">Google Play <span aria-hidden="true">&#8599;</span></a>
         </nav>
         <button type="button" class="theme-toggle" aria-label="Switch color theme" aria-pressed="false"></button>
         <button type="button" class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="site-nav">
@@ -48,33 +43,20 @@
   </header>
 
   <main>
-    <section class="studio-feature" aria-labelledby="feature-title">
-      <div class="container feature-layout">
-        <div class="feature-copy">
-          <a class="feature-product" href="app.html?slug=stamper"><img src="assets/image/stamper-icon.webp" width="36" height="36" alt="">Stamper</a>
-          <h1 id="feature-title">A stamp for<br>every memory.</h1>
-          <p>Turn your photos into stamps and collect them in albums that stay on your device.</p>
-          <div class="feature-links"><a class="feature-button" href="app.html?slug=stamper">Explore Stamper</a><a href="#apps">All apps</a></div>
-        </div>
-        <div class="feature-art" aria-label="Stamper app previews" role="img">
-          <img class="print secondary-print" src="assets/image/stamper-screen-2.webp" alt="">
-          <img class="print main-print" src="assets/image/stamper-screen-1.webp" alt="">
-        </div>
-      </div>
-    </section>
-
-    <section id="apps" class="apps-section">
+    <section id="apps" class="apps-section studio-index">
       <div class="container">
-        <div class="section-head">
-          <div>
-            <h2>Our apps</h2>
-            <p class="section-desc">iOS &amp; Android portfolio</p>
+        <header class="collection-heading studio-intro">
+
+          <h1>The app collection<span>.</span></h1>
+          <div class="studio-sculpture" aria-label="Explore Laphedus apps">
+            <a class="sculpture-app sculpture-stamper" href="app.html?slug=stamper" aria-label="Explore Stamper"><img src="assets/image/stamper-icon.webp" alt="" width="160" height="160"><span>Stamper</span></a>
+            <a class="sculpture-app sculpture-pill" href="app.html?slug=dinamik-ada" aria-label="Explore Dynamic Pill"><img src="assets/image/dynamic-pill-icon.webp" alt="" width="160" height="160"><span>Dynamic Pill</span></a>
+            <a class="sculpture-app sculpture-expensly" href="app.html?slug=expensly" aria-label="Explore Expensly"><img src="assets/image/expensly-icon.webp" alt="" width="160" height="160"><span>Expensly</span></a>
           </div>
-          <div id="app-filters" class="filter-tabs" role="group" aria-label="Filter apps by category"></div>
-        </div>
+        </header>
         <div id="app-collections" aria-live="polite">
           <section class="app-group" id="published-apps">
-            <div class="app-group-head"><h3>Published on Google Play</h3></div>
+            <div class="app-group-head"><h3>Available now</h3></div>
             <div id="published-app-grid" class="app-grid"></div>
           </section>
           <section class="app-group" id="unpublished-apps">
@@ -86,53 +68,22 @@
       </div>
     </section>
 
-    <section id="about" class="about-section">
-      <div class="container">
-        <div class="about-layout">
-          <div class="about-copy">
-            <p class="section-kicker">Studio Philosophy</p>
-            <h2>About Laphedus</h2>
-            <p>Laphedus is an independent mobile application studio dedicated to crafting simple, purposeful, and intuitive tools built around privacy-first principles and calm user experience.</p>
-            <div class="about-actions">
-              <a class="btn primary" href="mailto:laphedusapp@gmail.com">Contact Studio</a>
-              <a class="btn" href="privacy.html">Privacy Standards</a>
-            </div>
-          </div>
-
-          <div class="about-list">
-            <div class="about-row">
-              <h3>Privacy-first</h3>
-              <p>No data brokering or invasive cross-app tracking. Clear documentation for every app.</p>
-            </div>
-            <div class="about-row">
-              <h3>Local-first storage</h3>
-              <p>Albums, stress journals, and expense records remain under your control on your device.</p>
-            </div>
-            <div class="about-row">
-              <h3>Focused craft</h3>
-              <p>Quiet typography, thoughtful interactions, and zero unnecessary clutter.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section id="about" class="studio-contact container"><h2>Independent mobile studio.</h2><a href="mailto:laphedusapp@gmail.com">Contact Laphedus</a></section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <small>© <span id="year"></span> Laphedus</small>
-      <div class="footer-links">
-        <a href="index.html#apps">Apps</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Service</a>
-        <a href="support.html">Support</a>
-        <a href="account-deletion.html">Account Deletion</a>
-        <a href="https://play.google.com/store/apps/dev?id=8741306643833691211" target="_blank" rel="noopener">Google Play</a>
+      <div class="footer-directory">
+        <div><h3>Explore</h3><a href="index.html#apps">Apps</a><a href="app.html?slug=stamper">Stamper</a><a href="app.html?slug=dinamik-ada">Dynamic Pill</a><a href="app.html?slug=expensly">Expensly</a></div>
+        <div><h3>Studio</h3><a href="mailto:laphedusapp@gmail.com">Contact</a><a href="support.html">Support</a><a href="https://play.google.com/store/apps/dev?id=8741306643833691211" target="_blank" rel="noopener">Google Play</a></div>
+        <div><h3>Legal</h3><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="account-deletion.html">Account Deletion</a></div>
       </div>
     </div>
   </footer>
 
   <script src="assets/js/ui.js"></script>
+  <script src="data/store-media.js"></script>
   <script src="data/apps.js?v=20261112-2"></script>
   <script src="assets/js/main.js?v=20261112-2"></script>
 </body>

@@ -1,4 +1,3 @@
-const CHECK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 const SHIELD_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>';
 
 function qs(name) {
@@ -10,9 +9,6 @@ function getEscaper() {
   return window.LaphedusUI?.escapeHtml ?? (v => String(v ?? ''));
 }
 
-function getFallbackIcon(app) {
-  return app.fallback_icon_url || 'assets/image/laphedus-store-logo.svg?v=20261112-2';
-}
 
 function renderBreadcrumb(app) {
   const esc = getEscaper();
@@ -81,23 +77,21 @@ function renderMoreAppsStrip(currentApp, allApps) {
     <section class="more-apps-section" aria-label="More apps by Laphedus">
       <div class="more-apps-head">
         <div>
-          <p class="stamper-section-label">Studio Portfolio</p>
           <h2>Explore more apps</h2>
         </div>
         <a class="btn subtle" href="index.html#apps">View All Apps &rarr;</a>
       </div>
       <div class="more-apps-grid">
         ${others.map(other => {
-          const fallbackIcon = esc(getFallbackIcon(other));
           return `
             <a class="more-app-card" href="app.html?slug=${encodeURIComponent(other.slug)}">
-              <img
+              ${other.icon_url ? `<img
                 class="app-squircle-icon"
                 src="${esc(other.icon_url)}"
                 alt="${esc(other.name)} icon"
                 loading="lazy"
-                onerror="this.onerror=null;this.src='${fallbackIcon}';"
-              />
+                onerror="this.closest('.stamper-visual, .generic-visual')?.remove();this.remove()"
+              />` : ''}
               <div class="more-app-info">
                 <span>${esc(other.category || 'App')} · ${esc(other.platform || 'Mobile')}</span>
                 <strong>${esc(other.name)}</strong>
@@ -110,203 +104,48 @@ function renderMoreAppsStrip(currentApp, allApps) {
   `;
 }
 
-function renderShowcasePage(app, allApps) {
+const productSummaries = {
+  stamper: 'Turn photos into postage stamps. Keep them together in an album.',
+  'dinamik-ada': 'See music, battery and connection updates in a capsule at the top of your screen.',
+  expensly: 'Track spending, set budgets and keep up with recurring bills.',
+  kayfe: 'Get a coffee fortune reading from your cup.',
+  taptap: 'Keep score as you play.',
+  nowa4: 'Turn a written prompt into an image and track the tokens you use.',
+  'breathe-calm': 'Follow a breathing exercise or take a moment to write in your private journal.',
+  forma: 'Find exercises, plan workouts and track your progress.'
+};
+
+function renderProductPage(app, allApps, rich) {
   const esc = getEscaper();
-  const fallbackIcon = esc(getFallbackIcon(app));
-  const legalActions = renderLegalActions(app, app.secondary_cta_label ?? 'Privacy Policy');
-  const primaryAction = renderPrimaryAction(app);
-  const screens = Array.isArray(app.screenshots) ? app.screenshots : [];
-  const screenCols = Math.min(Math.max(screens.length, 1), 3);
-
-  const metaItems = app.showcase_meta ?? [
-    app.platform || (app.slug === 'breathe-calm' ? 'iOS (SwiftUI)' : 'iOS & Android'),
-    'Local-first',
-    app.slug === 'breathe-calm' ? 'Zero Tracking' : 'Album-based',
-    app.status ? app.status : ''
-  ].filter(Boolean);
-
-  const hasPillars = (app.benefits && app.benefits.length > 0) || (app.trust_points && app.trust_points.length > 0);
-
+  const screens = app.screenshots;
+  const title = app.name.split(' - ')[0];
   return `
     ${renderBreadcrumb(app)}
-
-    <section class="stamper-showcase">
-      <div class="stamper-showcase-copy">
-        <p class="stamper-eyebrow">${[app.eyebrow ?? 'Digital memories, kept simple', app.platform, app.status].filter(Boolean).map(esc).join(' &middot; ')}</p>
-        <h1 class="stamper-display">${esc(app.hero_title ?? app.name)}</h1>
-        <p class="stamper-summary">${esc(app.hero_description ?? app.short_description)}</p>
-        <div class="stamper-actions">
-          ${primaryAction}
-          ${legalActions}
-        </div>
-        <div class="stamper-inline-meta">
-          ${metaItems.map(item => `<span>${esc(item)}</span>`).join('')}
-        </div>
+    <header class="product-intro">
+      <div>
+        <p class="product-context">${[app.platform, app.published ? 'Available now' : 'In development'].filter(Boolean).map(esc).join(' · ')}</p>
+        <h1>${esc(title)}</h1>
+        <p class="product-summary">${esc(productSummaries[app.slug] || app.short_description)}</p>
+        ${renderPrimaryAction(app)}
       </div>
-      <div class="stamper-visual">
-        <div class="stamper-logo-shell">
-          <img
-            class="stamper-logo"
-            src="${esc(app.icon_url)}"
-            alt="${esc(app.name)} icon"
-            onerror="this.onerror=null;this.src='${fallbackIcon}';"
-          />
-        </div>
+      ${app.icon_url ? `<img class="detail-icon" src="${esc(app.icon_url)}" alt="" onerror="this.remove()">` : ''}
+    </header>
+    ${screens.length ? `<section class="detail-previews" aria-label="Screenshots">
+      <header class="preview-heading"><h2>Screenshots</h2><div class="gallery-controls">
+        <button type="button" data-step="-1" aria-controls="detail-screens" aria-label="Previous screenshots" disabled>‹</button>
+        <button type="button" data-step="1" aria-controls="detail-screens" aria-label="Next screenshots">›</button>
+      </div></header>
+      <div class="detail-filmstrip" id="detail-screens" role="region" tabindex="0" aria-label="Scroll through screenshots">
+        ${screens.map((src, index) => `<article>${renderScreenshotButton(src, title, index, screens.length)}</article>`).join('')}
       </div>
+    </section>` : ''}
+    <section id="overview" class="detail-overview">
+      <h2>Overview</h2>
+      <div>${app.highlights?.length ? app.highlights.slice(0, 3).map(item => `<article><h3>${esc(item.title)}</h3><p>${esc(item.description)}</p></article>`).join('') : `<p>${esc(app.long_description)}</p>`}</div>
     </section>
-
-    <section id="overview" class="stamper-story-grid">
-      <article class="stamper-story-card stamper-story-card-wide">
-        <p class="stamper-section-label">Overview</p>
-        <h2>${esc(app.overview_title ?? (app.slug === 'breathe-calm' ? 'A quiet sanctuary for your daily headspace and calm.' : 'Built for people who want their memories to feel collected, not buried.'))}</h2>
-        <p>${esc(app.intro ?? app.long_description)}</p>
-      </article>
-
-      ${(app.highlights ?? []).slice(0, 3).map(item => `
-        <article class="stamper-story-card">
-          <p class="stamper-section-label">Feature</p>
-          <h3>${esc(item.title)}</h3>
-          <p>${esc(item.description)}</p>
-        </article>
-      `).join('')}
-    </section>
-
-    ${hasPillars ? `
-      <section class="showcase-pillars">
-        ${app.benefits?.length ? `
-          <article class="pillar-card">
-            <p class="stamper-section-label">Why It Stands Out</p>
-            <h3>Designed for everyday clarity</h3>
-            <ul class="pillar-list">
-              ${app.benefits.map(text => `<li><span class="pillar-icon">${CHECK_SVG}</span><span>${esc(text)}</span></li>`).join('')}
-            </ul>
-          </article>
-        ` : ''}
-        ${app.trust_points?.length ? `
-          <article class="pillar-card">
-            <p class="stamper-section-label">Privacy &amp; Trust</p>
-            <h3>Respectful by architecture</h3>
-            <ul class="pillar-list">
-              ${app.trust_points.map(text => `<li><span class="pillar-icon">${SHIELD_SVG}</span><span>${esc(text)}</span></li>`).join('')}
-            </ul>
-          </article>
-        ` : ''}
-      </section>
-    ` : ''}
-
-    <section class="stamper-flow">
-      <div class="stamper-flow-head">
-        <p class="stamper-section-label">How It Works</p>
-        <h2>${esc(app.flow_title ?? (app.slug === 'breathe-calm' ? 'Three mindful steps to ease tension.' : 'Three simple steps from photo to keepsake.'))}</h2>
-      </div>
-      <div class="stamper-flow-steps">
-        ${(app.how_it_works ?? []).slice(0, 3).map((item, index) => `
-          <article class="stamper-flow-step">
-            <span class="stamper-flow-number">0${index + 1}</span>
-            <h3>${esc(item.title)}</h3>
-            <p>${esc(item.description)}</p>
-          </article>
-        `).join('')}
-      </div>
-    </section>
-
-    ${screens.length > 0 ? `
-      <section class="generic-gallery">
-        <div class="generic-gallery-head">
-          <p class="stamper-section-label">Preview</p>
-          <h2>Experience the Interface</h2>
-          <p>Click any screen below to inspect it up close.</p>
-        </div>
-        <div class="generic-gallery-grid generic-gallery-cols-${screenCols}">
-          ${screens.map((src, index) => `
-            <article class="generic-gallery-card">
-              ${renderScreenshotButton(src, app.name, index, screens.length)}
-            </article>
-          `).join('')}
-        </div>
-      </section>
-    ` : ''}
-
-    ${app.cta_title ? `
-      <section class="showcase-cta-banner">
-        <div class="showcase-cta-copy">
-          <p class="stamper-section-label">${esc(app.name)}</p>
-          <h2>${esc(app.cta_title)}</h2>
-          ${app.cta_description ? `<p>${esc(app.cta_description)}</p>` : ''}
-        </div>
-        <div class="stamper-actions">
-          ${primaryAction}
-          <a class="btn" href="index.html#apps">All Apps</a>
-        </div>
-      </section>
-    ` : ''}
-
-    ${renderMoreAppsStrip(app, allApps)}
-  `;
-}
-
-function renderGenericPage(app, allApps) {
-  const esc = getEscaper();
-  const fallbackIcon = esc(getFallbackIcon(app));
-  const primaryAction = app.app_store_url
-    ? `<a class="btn primary" href="${esc(app.app_store_url)}" target="_blank" rel="noopener">Download on App Store</a>`
-    : app.play_store_url
-      ? `<a class="btn primary" href="${esc(app.play_store_url)}" target="_blank" rel="noopener">Get on Google Play</a>`
-      : app.external_url
-        ? `<a class="btn primary" href="${esc(app.external_url)}" target="_blank" rel="noopener">${esc(app.external_label ?? 'Open Details')}</a>`
-        : `<a class="btn primary" href="#overview">Explore Overview</a>`;
-
-  const legalActions = renderLegalActions(app, 'Privacy Policy');
-  const screens = Array.isArray(app.screenshots) ? app.screenshots : [];
-  const leadScreens = screens.slice(0, 3);
-  const extraScreens = screens.slice(3);
-  const leadCols = Math.min(Math.max(leadScreens.length, 1), 3);
-
-  return `
-    ${renderBreadcrumb(app)}
-
-    <section class="generic-app-shell">
-      <section class="generic-showcase">
-        <div class="generic-showcase-copy">
-          <p class="stamper-eyebrow">${[app.category ?? 'App', app.platform, app.status].filter(Boolean).map(esc).join(' &middot; ')}</p>
-          <h1 class="generic-display">${esc(app.name)}</h1>
-          <p class="generic-summary">${esc(app.short_description)}</p>
-          <div class="stamper-actions">
-            ${primaryAction}
-            ${legalActions}
-          </div>
-          <div class="stamper-inline-meta">
-            ${app.platform ? `<span>${esc(app.platform)}</span>` : ''}
-            <span>${esc(app.category ?? 'Mobile App')}</span>
-            <span>${app.has_account === false ? 'No Account Required' : 'Account Controls'}</span>
-          </div>
-        </div>
-        <div class="generic-visual">
-          <div class="generic-logo-shell">
-            <img
-              class="generic-logo"
-              src="${esc(app.icon_url)}"
-              alt="${esc(app.name)} icon"
-              onerror="this.onerror=null;this.src='${fallbackIcon}';"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section id="overview" class="generic-story-grid">
-        <article class="generic-story-card generic-story-card-wide">
-          <p class="stamper-section-label">Overview</p>
-          <h2>${esc(app.name)} at a glance</h2>
-          <p>${esc(app.long_description)}</p>
-        </article>
-      </section>
-
-      <section class="generic-facts-grid" aria-label="App highlights">
-        <article class="generic-fact-card">
-          <p class="stamper-section-label">Platform</p>
-          <h3>${esc(app.platform ?? 'Mobile')}</h3>
-          <p>Built and maintained by Laphedus for responsive everyday performance.</p>
-        </article>
+    <section class="detail-resources">
+      <div class="stamper-actions">${renderLegalActions(app, rich ? app.secondary_cta_label ?? 'Privacy Policy' : 'Privacy Policy')}</div>
+      ${!rich ? `<div class="detail-resource-grid">
         <article class="generic-fact-card">
           <p class="stamper-section-label">Privacy &amp; Data</p>
           <h3>${app.has_account === false ? 'Accountless Use' : 'Transparent Controls'}</h3>
@@ -317,38 +156,42 @@ function renderGenericPage(app, allApps) {
           <h3>Legal &amp; Support</h3>
           <p>Review <a href="privacy.html?app=${encodeURIComponent(app.slug)}">Privacy</a>${app.has_terms ? `, <a href="terms.html?app=${encodeURIComponent(app.slug)}">Terms</a>` : ''}, or reach <a href="support.html?app=${encodeURIComponent(app.slug)}">Support</a>.</p>
         </article>
-      </section>
-
-      ${leadScreens.length > 0 ? `
-        <section class="generic-gallery">
-          <div class="generic-gallery-head">
-            <p class="stamper-section-label">Preview</p>
-            <h2>Screenshots</h2>
-            <p>Click any screenshot to inspect it at full scale.</p>
-          </div>
-          <div class="generic-gallery-grid generic-gallery-cols-${leadCols}">
-            ${leadScreens.map((src, index) => `
-              <article class="generic-gallery-card">
-                ${renderScreenshotButton(src, app.name, index, screens.length)}
-              </article>
-            `).join('')}
-          </div>
-          ${extraScreens.length > 0 ? `
-            <div class="generic-gallery-grid generic-gallery-cols-${Math.min(extraScreens.length, 3)} generic-gallery-extra">
-              ${extraScreens.map((src, index) => `
-                <article class="generic-gallery-card">
-                  ${renderScreenshotButton(src, app.name, index + 3, screens.length)}
-                </article>
-              `).join('')}
-            </div>
-          ` : ''}
-        </section>
+      </div>` : ''}
+      ${rich && app.trust_points?.length ? `
+          <article class="pillar-card">
+            <p class="stamper-section-label">Privacy &amp; Trust</p>
+            <h3>Respectful by architecture</h3>
+            <ul class="pillar-list">
+              ${app.trust_points.map(text => `<li><span class="pillar-icon">${SHIELD_SVG}</span><span>${esc(text)}</span></li>`).join('')}
+            </ul>
+          </article>
       ` : ''}
-
-      ${renderMoreAppsStrip(app, allApps)}
     </section>
+    ${renderMoreAppsStrip(app, allApps)}
   `;
 }
+
+function connectGallery(gallery) {
+    const controls = gallery.previousElementSibling.querySelector('.gallery-controls');
+    if (!controls) return;
+    const [previous, next] = controls.querySelectorAll('button');
+    function updateControls() {
+      const end = gallery.scrollWidth - gallery.clientWidth;
+      controls.hidden = end <= 1;
+      previous.disabled = gallery.scrollLeft <= 1;
+      next.disabled = gallery.scrollLeft >= end - 1;
+    }
+    controls.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      gallery.scrollBy({ left: Number(button.dataset.step) * gallery.clientWidth * 0.85,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    });
+    gallery.addEventListener('scroll', updateControls, { passive: true });
+    gallery.addEventListener('error', () => requestAnimationFrame(updateControls), true);
+    new ResizeObserver(updateControls).observe(gallery);
+    updateControls();
+  }
 
 function initLightbox(screenshots, appName) {
   if (!Array.isArray(screenshots) || screenshots.length === 0) return;
@@ -465,6 +308,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!response.ok) throw new Error('apps.json could not be loaded');
       apps = await response.json();
     }
+    apps = apps.map(entry => ({ ...entry, icon_url: "", screenshots: [], ...(entry.published && window.STORE_MEDIA?.[entry.slug]) }));
     const app = apps.find(entry => entry.slug === slug);
     if (!app) throw new Error('App not found');
 
@@ -474,8 +318,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const hasRichShowcase = app.slug === 'stamper' || app.slug === 'breathe-calm' || Boolean(app.highlights);
     container.className = `app-detail app-detail-${hasRichShowcase ? 'stamper' : 'generic'}`;
-    container.innerHTML = hasRichShowcase ? renderShowcasePage(app, apps) : renderGenericPage(app, apps);
+    container.innerHTML = renderProductPage(app, apps, hasRichShowcase);
 
+    const gallery = container.querySelector('.detail-filmstrip');
+    if (gallery) connectGallery(gallery);
     initLightbox(app.screenshots ?? [], app.name);
     if (fallback) fallback.hidden = true;
   } catch (error) {

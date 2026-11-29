@@ -95,6 +95,7 @@
     toggle.addEventListener('click', () => {
       const open = nav.classList.toggle('is-open');
       toggle.setAttribute('aria-expanded', String(open));
+      if (open) nav.querySelector('a')?.focus();
     });
 
     nav.querySelectorAll('a').forEach(link => {
@@ -108,11 +109,14 @@
       }
     });
 
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 768 && nav.classList.contains('is-open')) {
-        closeNav();
-      }
+    document.addEventListener('pointerdown', event => {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) closeNav();
     });
+    document.addEventListener('focusin', event => {
+      if (!nav.contains(event.target) && event.target !== toggle) closeNav();
+    });
+    window.matchMedia('(max-width: 900px)').addEventListener('change', closeNav);
+
   }
 
   function initCopyButtons() {
