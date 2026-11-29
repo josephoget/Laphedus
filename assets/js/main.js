@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const esc = window.LaphedusUI?.escapeHtml ?? (v => String(v ?? ''));
 
   const captions = {
+    'breathe-calm': 'Breathe, reflect and find your calm.',
     stamper: 'Your photos, collected as stamps.',
     'dinamik-ada': 'Music and alerts in one capsule.',
     expensly: 'Every expense in one place.'

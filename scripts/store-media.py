@@ -31,19 +31,33 @@ def refresh():
     media = {}
     with TemporaryDirectory() as temp:
         for app in json.loads(Path('data/apps.json').read_text()):
-            if not app.get('published') or not app.get('play_store_url'):
+            if not app.get('published'):
                 continue
-            app_id = parse_qs(urlsplit(app['play_store_url']).query)['id'][0]
-            query = urlencode(dict(id=app_id, hl='en-US', gl='US'))
-            url = 'https://play.google.com/store/apps/details?' + query
-            page = subprocess.run(['curl', '-sSL', '--retry', '3', '-w', '%{http_code}', url],
-                                  capture_output=True, text=True, check=True).stdout
-            if page[-3:] == '404':
+            if app.get('app_store_url'):
+                app_id = urlsplit(app['app_store_url']).path.split('/id')[-1]
+                raw = subprocess.check_output(['curl', '-fsSL', '--retry', '3',
+                    'https://itunes.apple.com/lookup?' + urlencode(dict(id=app_id, country='tr', lang='en_us'))], text=True)
+                results = json.loads(raw)['results']
+                if not results:
+                    continue
+                entry = results[0]
+                listing = Listing()
+                listing.icon = entry.get('artworkUrl512', '')
+                listing.screens = entry.get('screenshotUrls', [])
+            elif app.get('play_store_url'):
+                app_id = parse_qs(urlsplit(app['play_store_url']).query)['id'][0]
+                query = urlencode(dict(id=app_id, hl='en-US', gl='US'))
+                url = 'https://play.google.com/store/apps/details?' + query
+                page = subprocess.run(['curl', '-sSL', '--retry', '3', '-w', '%{http_code}', url],
+                                      capture_output=True, text=True, check=True).stdout
+                if page[-3:] == '404':
+                    continue
+                if page[-3:] != '200':
+                    raise RuntimeError('Store returned ' + page[-3:])
+                listing = Listing()
+                listing.feed(page[:-3])
+            else:
                 continue
-            if page[-3:] != '200':
-                raise RuntimeError('Store returned ' + page[-3:])
-            listing = Listing()
-            listing.feed(page[:-3])
             screens = []
             for index, src in enumerate(listing.screens):
                 image = Path(temp) / f'{index}.jpg'

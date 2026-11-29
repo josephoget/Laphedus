@@ -32,5 +32,15 @@ window.STORE_MEDIA = {
       "https://play-lh.googleusercontent.com/tZkWd5UBsKh1s4eLHQgWbXAqxG9aGkbZ0SLCi_VO3fa94vrJaLkM00FgYSlv9QvV3ZqQDmCwsBYlOh6WUzie=w1080",
       "https://play-lh.googleusercontent.com/SM_yaHpt2mzHAuN8Q7qqToj8r3JMQs1LWUvR6ZrCJ6n8igi1pE91mmRDWB4uuu4EIPwEwIO8PSQ6fbSTcu2d-A=w1080"
     ]
+  },
+  "breathe-calm": {
+    "icon_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ac/1e/5e/ac1e5e18-7238-6bab-70bd-b068e6a24016/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+    "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2e/98/92/2e989275-0583-b047-d3d8-275f3529f685/Frame_43.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a6/1b/8f/a61b8fd5-a27f-dce1-a767-fe5044390944/Frame_48.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/49/15/51/491551f3-a797-b6d4-2527-ced1e3d2f69f/Frame_47.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8d/3c/1c/8d3c1c47-a602-ebac-a7e5-5acc77482857/Frame_45.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cc/cb/9b/cccb9b16-15e9-273d-768e-c28d89788c6d/Frame_46.png/320x480bb.jpg"
+    ]
   }
 };
