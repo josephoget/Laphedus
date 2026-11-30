@@ -2,8 +2,8 @@ window.STORE_MEDIA = {
   "dinamik-ada": {
     "icon_url": "https://play-lh.googleusercontent.com/QBDKLQHD53jIKjpElb-LtJRxU49gvJUDaY0sd6aeYQ8ekpgHLhEmSrBoainiEJ7M3-yS_VV4m1e8xx-vPPOKwQ=s256",
     "screenshots": [
+      "https://play-lh.googleusercontent.com/b1HHlxV-ugyX-ZwaiPJhV42ZS9TbRT1jOv-juZqfF25siDu6RcbjyR4ZQDw0NYOzkc-PP5LwRruUJSA6ddilBDc=w1080",
       "https://play-lh.googleusercontent.com/zWjYr2DUoStd5-avkpw8Ywq6G25NJ71UI9APFE_qK4SfMuheS3M83JRQaTWV6oR0SXvd6poHSxPzSVbsnCdCsw=w1080",
-      "https://play-lh.googleusercontent.com/KP7ANP1DAICnl-DcRJgkZv_bDxtboXMYu_DpdDQcBTKrGVy7KvUEj4TOQddYuQlJkOQqYfpwYR54Uei4IxxHl5o=w1080",
       "https://play-lh.googleusercontent.com/9lGYdT0pZPFH0ZEVFXsuZRjbO0MEncQp6q8PcEAY3CzKbVK81T0hG0Q8ElbZ1f6msRSLQCzV_ePEQ7qyI1Eq880=w1080",
       "https://play-lh.googleusercontent.com/Zc6k1EOYuIiXl9NPT0EIYK20nPrmJpLGofQfY1c4-KMDvOnIs01oaiZMD3M2isEdnhWzOdurAL7IHiE0BKb8=w1080",
       "https://play-lh.googleusercontent.com/eVSJ4vw15_FNyta04GCeRyQkSsLo1lA9YkRQBEZVPhz1_hp7KyDoYZsA3NK2E54Iid8Aj1VgzAvsqo7qaFOl=w1080"
