@@ -720,14 +720,14 @@ TapTap - Score does not operate a developer account system under its current pol
     if (isPrivacy) {
       document.title = 'Privacy Policy | Breathe & Calm - Laphedus';
       const breathePrivacy = `Breathe & Calm Privacy Policy
-Last Updated: September 19, 2026
+Last Updated: December 3, 2026
 Developer: Laphedus (laphedusapp@gmail.com)
 
 Your Privacy is Sacred.
-In Breathe & Calm, your mental well-being, personal reflections, and stress logs belong solely to you. The app is built on strict "offline-first" principles: no personal data ever leaves your device.
+Breathe & Calm is designed around local storage of your personal reflections, stress logs, and breathing history. You control whether to export or share these records.
 
-1. Offline-First & Local-Only Storage
-Your journal reflections, stress logs, breathing exercise history, and app preferences are stored exclusively on your device using Apple SwiftData. They are never transmitted to remote servers, external cloud databases, or third-party storage.
+1. Local Storage & Device Backups
+Your journal reflections, stress logs, breathing exercise history, and app preferences are stored locally by the app using Apple SwiftData. The app does not upload these records to developer-operated servers or provide its own cloud synchronization. Device backups may include app data according to your Apple settings. Files you export or share may be stored or processed by the services or destinations you choose.
 
 2. Zero Analytics, No Ads & No Tracking
 There are no third-party ad networks (such as Google AdMob or Meta Audience Network), user profiling frameworks, or hidden analytics trackers in this app. Under Apple's App Tracking Transparency (ATT) guidelines, we never track you across apps or websites.
@@ -739,13 +739,13 @@ When the App Lock feature is enabled, biometric verification occurs entirely wit
 Mindfulness pauses and gentle check-in reminders are scheduled locally by your device's operating system (iOS UserNotifications). No push tokens, device IDs, or remote messaging servers are utilized.
 
 5. In-App Subscriptions & Billing Privacy
-Pro memberships and purchases are processed directly through Apple StoreKit. Your payment details and credit card credentials remain safely managed by Apple. The developer has zero access to your financial information.
+Pro memberships and purchases are processed through Apple StoreKit. Apple manages payment processing; the developer does not receive your full payment-card details. The app uses StoreKit purchase and entitlement information to verify access to Pro features separately from your local journal records.
 
-6. Data Portability & Total Deletion (KVKK / GDPR)
-You are the sole custodian of your data. You can export all entries at any time as a clean, human-readable JSON backup from Settings, or erase all history permanently and irreversibly with a single tap in Settings > Delete All Data.
+6. Exporting, Sharing & Deleting Your Records
+You can export your records as a JSON backup or readable report from Settings and choose where to save or share the resulting files. These exported files are not encrypted by the app, so store and share them carefully. You can delete app history using the data-deletion control in Settings after reviewing and confirming the in-app prompt. Deleting records from the app does not delete copies you previously exported or shared, or copies in device backups; manage those separately through the relevant service or your Apple settings.
 
 7. Children's Privacy & Direct Contact
-This app does not knowingly collect personal information from children under 13. If you have questions about this privacy policy or our local-first practices, contact the developer directly:
+This app does not knowingly collect personal information from children under 13. If you contact support, the information you choose to send, such as your email address, message, app version, iOS version, or device model, is used to respond to your request. Do not send passwords, full payment-card details, or journal content you do not want to share. For privacy questions or requests, contact the developer directly:
 Developer: Laphedus
 Email: laphedusapp@gmail.com`;
       setPreContent(contentEl, breathePrivacy, 'defaultPrivacy');
