@@ -1899,92 +1899,51 @@ a:hover {
   .footer-directory { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* A spatial arrangement of the studio's actual products. */
+/* The studio signature and its product collection share a single ink panel. */
 .studio-intro {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: 20px;
-  min-height: 340px;
-  padding-block: 12px 32px;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(28px, 4.3vw, 64px);
+  min-height: 300px;
+  background: #192F32 url("../image/laphedus-curves.svg") right top / auto 76% no-repeat;
+  color: #F6F3EA;
+  border-radius: var(--radius-lg);
 }
-.studio-intro h1 { max-width: 10ch; text-wrap: balance; font-size: clamp(3.25rem, 6vw, 5.4rem); position: relative; z-index: 2; }
-.studio-sculpture { position: relative; height: 310px; perspective: 900px; isolation: isolate; }
-.sculpture-app {
-  position: absolute; width: 132px; height: 132px; border-radius: 29px;
-  transform-style: preserve-3d; transition: transform .5s var(--ease), filter .5s;
-  box-shadow: -4px 6px 0 #30353a, -7px 10px 0 #202428, -15px 28px 32px #0005;
-  background: #202428;
+.studio-title > p { color: #FFC49F; }
+.studio-intro h1 {
+  max-width: 10ch;
+  color: inherit;
+  font-size: clamp(3rem, 5.8vw, 5.25rem);
+  line-height: 1.02;
+  text-wrap: balance;
 }
-.sculpture-app img { display: block; width: 100%; height: 100%; border-radius: inherit; }
-.sculpture-app span {
-  position: absolute; top: calc(100% + 26px); left: -20%; width: 140%; text-align: center;
-  font-size: .875rem; color: var(--text-secondary); opacity: 0; transition: opacity .25s;
+.studio-intro h1 span { color: #FFC49F; }
+.studio-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 18px 4px;
+  background: #F6F3EA;
+  border-radius: 12px;
 }
-.sculpture-stamper { left: 9%; top: 12%; transform: rotateX(18deg) rotateY(-22deg) rotateZ(-12deg); z-index: 3; }
-.sculpture-pill { right: 6%; top: 20%; transform: rotateX(16deg) rotateY(-24deg) rotateZ(14deg); z-index: 2; }
-.sculpture-expensly { left: 36%; top: 51%; transform: rotateX(20deg) rotateY(-24deg) rotateZ(-8deg); z-index: 4; }
-.sculpture-app:hover, .sculpture-app:focus-visible { transform: translateY(-12px) rotateX(0) rotateY(0) rotateZ(0); filter: brightness(1.08); opacity: 1; z-index: 5; }
-.sculpture-app:hover span, .sculpture-app:focus-visible span { opacity: 1; }
+.studio-showcase a {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+  padding: 4px;
+  color: #192F32;
+  font-size: clamp(.75rem, 1.25vw, .9375rem);
+  font-weight: 600;
+  text-align: center;
+}
+.studio-showcase img { display: block; width: clamp(44px, 5vw, 72px); height: auto; border-radius: 22%; }
+.studio-showcase a:hover span, .studio-showcase a:focus-visible span { text-decoration: underline; }
+.studio-showcase a:focus-visible { outline: 2px solid #39645F; outline-offset: -2px; border-radius: 6px; }
 @media (max-width: 680px) {
-  .studio-intro { grid-template-columns: 1fr; gap: 0; padding-bottom: 30px; }
-  .studio-intro h1 { max-width: 12ch; font-size: clamp(3rem, 10vw, 4.5rem); }
-  .studio-sculpture { width: min(100%, 420px); justify-self: center; height: 290px; margin-top: 18px; }
-  .sculpture-app { width: 112px; height: 112px; border-radius: 25px; }
-}
-@media (prefers-reduced-motion: reduce) { .sculpture-app { transition: none; } }
-
-.studio-sculpture::before {
-  content: ""; position: absolute; inset: 5% -2% 0;
-  background: radial-gradient(ellipse at 35% 36%, rgba(255, 196, 159, .34), transparent 53%), radial-gradient(ellipse at 77% 62%, rgba(57, 100, 95, .12), transparent 48%);
-  filter: blur(22px); pointer-events: none;
-}
-.sculpture-app::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  background: linear-gradient(135deg, #ffffff24, transparent 45%, #00000016);
-  box-shadow: inset 1px 1px 1px #ffffff65, inset -1px -1px 1px #0006;
-  pointer-events: none;
-}
-.sculpture-stamper { animation: studio-drift 8s ease-in-out infinite; }
-.sculpture-pill { animation: studio-drift 8s ease-in-out -3s infinite; }
-.sculpture-expensly { animation: studio-drift 9s ease-in-out -5s infinite; }
-.sculpture-app:hover, .sculpture-app:focus-visible { animation-play-state: paused; }
-@keyframes studio-drift {
-  0%, 100% { translate: 0 0; rotate: 0deg; }
-  35% { translate: 2px -7px; rotate: 1.2deg; }
-  70% { translate: -2px -3px; rotate: -.8deg; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sculpture-app { animation: none; }
-}
-
-
-.sculpture-app {
-  transition: transform .65s cubic-bezier(.2,.8,.2,1), filter .4s, box-shadow .5s;
-}
-.sculpture-app span {
-  top: calc(100% + 20px);
-  left: 50%; width: max-content;
-  padding: 6px 12px; border-radius: 999px;
-  background: var(--bg-card); color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
-  transform: translate(-50%, 6px);
-  transition: opacity .3s, transform .3s;
-  pointer-events: none;
-}
-.sculpture-app:hover span, .sculpture-app:focus-visible span {
-  opacity: 1; transform: translate(-50%, 0);
-}
-.sculpture-app:hover, .sculpture-app:focus-visible {
-  box-shadow: -2px 3px 0 #30353a, -4px 6px 0 #202428, -8px 32px 38px #0006;
-}
-@media (hover: hover) {
-  .studio-sculpture:has(.sculpture-app:hover) .sculpture-app:not(:hover) {
-    filter: brightness(.8);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sculpture-app, .sculpture-app span { transition: none; }
+  .studio-intro { grid-template-columns: 1fr; gap: 28px; padding: 26px 20px 20px; background-size: auto 52%; }
+  .studio-intro h1 { font-size: clamp(2.75rem, 9vw, 3.75rem); }
+  .studio-showcase { padding-block: 12px; }
 }
 
 /* Compact global navigation */
