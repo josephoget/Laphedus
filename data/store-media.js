@@ -12,13 +12,12 @@ window.STORE_MEDIA = {
     "screenshots": []
   },
   "breathe-calm": {
-    "icon_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ac/1e/5e/ac1e5e18-7238-6bab-70bd-b068e6a24016/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+    "icon_url": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b5/09/53/b509531b-a3f4-f9ad-119e-fa459e6c138b/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
     "screenshots": [
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2e/98/92/2e989275-0583-b047-d3d8-275f3529f685/Frame_43.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a6/1b/8f/a61b8fd5-a27f-dce1-a767-fe5044390944/Frame_48.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/49/15/51/491551f3-a797-b6d4-2527-ced1e3d2f69f/Frame_47.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8d/3c/1c/8d3c1c47-a602-ebac-a7e5-5acc77482857/Frame_45.png/320x480bb.jpg",
-      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cc/cb/9b/cccb9b16-15e9-273d-768e-c28d89788c6d/Frame_46.png/320x480bb.jpg"
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ad/b9/87/adb98736-1985-4cdc-d6aa-80f075c8ce42/01-home.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5c/2f/2a/5c2f2a31-d19b-8a3a-fe80-5ac91020f112/02-journal.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/41/21/02/412102ba-ca87-8181-3682-ee53cc1fb542/03-sounds.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/11/16/99/11169954-1a8a-3987-d435-387b94b90292/04-stress.png/320x480bb.jpg"
     ]
   }
 };
