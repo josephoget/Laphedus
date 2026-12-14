@@ -714,6 +714,90 @@ TapTap - Score does not operate a developer account system under its current pol
     }
   }
 
+  if (app === 'island-kit' && contentEl) {
+    if (isPrivacy) {
+      document.title = 'Privacy Policy | Island Kit - Laphedus';
+      const islandKitPrivacy = `Island Kit Privacy Policy
+Last updated: 14 December 2026
+Developer: Laphedus (laphedusapp@gmail.com)
+
+1. Sign-in and account information
+Island Kit uses Firebase Authentication with Sign in with Apple or Google. We process your account identifier and the name and email address your sign-in provider shares to authenticate you and associate your backup with your account. If you use Apple's Hide My Email, we receive the relay address Apple provides.
+
+2. Cloud backup and on-device data
+Island Kit uses Google Cloud Firestore to back up and restore account-linked data, including pet and mini-game progress, supported app preferences and theme selections, widget configurations, and copies of the photos you choose for your pet habitat. The app also stores settings and progress on your device so it can use them there. We use this information to provide the app features you choose and restore supported data when you sign in on another device.
+
+3. Purchases and subscriptions
+Apple processes App Store payments. RevenueCat uses the Island Kit account identifier and Apple purchase or subscription information to verify Island Kit Pro access and help restore eligible purchases. Laphedus does not receive your full payment-card details.
+
+4. Service providers
+Apple and Google provide sign-in services, Google provides Firebase Authentication and Cloud Firestore, and RevenueCat supports subscription verification. Firebase may process technical information such as IP addresses to operate and secure its services. Island Kit does not use the account or backup data described here for advertising or cross-app tracking.
+https://www.apple.com/legal/privacy/
+https://policies.google.com/privacy
+https://firebase.google.com/support/privacy
+https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy
+
+5. Retention and account deletion
+We keep the active account and cloud backup while you use the account, including between sessions or device changes. To request permanent deletion in the app, go to Island > Account > Delete account, confirm, and verify your identity with your sign-in provider. This removes the active Island Kit account and its cloud backup and clears account data on the device used to complete deletion. Original photos in your library and records held by Apple or service providers under their own retention requirements are handled separately.
+
+6. Privacy requests and support
+Email laphedusapp@gmail.com to request access to, correction of, or deletion of personal data where applicable, or to ask a privacy question. If you contact us, we use the information you send to respond and resolve the request. We may need to verify that you own the account. Please keep passwords, verification codes, and payment-card details private.`;
+      setPreContent(contentEl, islandKitPrivacy, 'defaultPrivacy');
+    }
+
+    if (isSupport) {
+      document.title = 'Support | Island Kit - Laphedus';
+      const islandKitSupport = `Island Kit Support
+Last updated: 14 December 2026
+Developer: Laphedus (laphedusapp@gmail.com)
+
+Dynamic Island and widgets
+- Use a compatible iPhone and check that Live Activities are enabled for Island Kit if a theme does not appear in the Dynamic Island.
+- Add an Island Kit widget from the iOS Home Screen widget gallery and check its selection in Island Kit.
+
+Sign-in and backup
+- When moving to a new device, sign in using the same Apple or Google account and provider you used before.
+- If the backup is unavailable, check your internet connection and the backup status in the Island Kit account screen.
+
+Island Kit Pro
+- If eligible Pro access is missing, use Restore in Island Kit with the Apple Account used to purchase it.
+- Manage billing and cancellation from your Apple Account subscriptions.
+https://apps.apple.com/account/subscriptions
+- For refund requests, follow Apple's refund process.
+https://support.apple.com/118223
+
+Contact
+Email laphedusapp@gmail.com with your Island Kit version, device model, iOS version, and a brief description of the issue. Please keep passwords, verification codes, and payment-card details private.`;
+      setPreContent(contentEl, islandKitSupport, 'defaultSupport');
+    }
+
+    if (isDeletion) {
+      document.title = 'Account Deletion | Island Kit - Laphedus';
+      const islandKitDeletion = `Island Kit Account Deletion
+Last updated: 14 December 2026
+Developer: Laphedus (laphedusapp@gmail.com)
+
+Delete your account in Island Kit
+1. Sign in using the Apple or Google account linked to Island Kit.
+2. Open the Island tab and tap Account.
+3. Tap Delete account and confirm.
+4. Verify your identity again with the same Apple or Google account to finish deletion.
+
+If you use Island Kit in Turkish, the labels are Ada, Hesap, and Hesabı sil.
+
+What deletion removes
+When the process succeeds, your Island Kit account and cloud backup are permanently removed. This includes pet and game progress, backed-up settings, habitat photo copies, and widget configurations. Island Kit also clears account data on the device you used to delete it. You can manage original photos in the Photos app.
+
+Apple subscriptions
+An active Apple subscription continues after you delete your Island Kit account. To stop renewal, open iOS Settings, tap your name, and select Subscriptions, or use Apple's subscription management page.
+https://apps.apple.com/account/subscriptions
+
+Help with a deletion request
+If you cannot access the app or complete verification, email laphedusapp@gmail.com with Island Kit and your sign-in provider. We may ask for information to verify account ownership. Please keep passwords and verification codes private.`;
+      setPreContent(contentEl, islandKitDeletion, 'defaultDeletion');
+    }
+  }
+
   if (app === 'breathe-calm' && contentEl) {
     if (appNameEl) appNameEl.textContent = 'Breathe & Calm';
 

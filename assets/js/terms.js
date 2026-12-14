@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     support.href = 'support.html?app=' + encodeURIComponent(slug);
     support.textContent = 'Support';
     related.append(' · ', support);
-    if (['kayfe', 'nowa4', 'breathe-calm'].includes(slug)) {
+    if (['kayfe', 'nowa4', 'breathe-calm', 'island-kit'].includes(slug)) {
       const deletion = document.createElement('a');
       deletion.href = 'account-deletion.html?app=' + encodeURIComponent(slug);
       deletion.textContent = 'Account / data deletion';

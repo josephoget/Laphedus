@@ -315,5 +315,43 @@
     "overview_title": "Training discovery and progress, connected to your account.",
     "flow_title": "Three steps to keep your training moving.",
     "published": false
+  },
+  {
+    "slug": "island-kit",
+    "name": "Island Kit",
+    "platform": "iOS",
+    "short_description": "Personalize your iPhone with Dynamic Island themes, matching wallpapers and widgets, and a virtual pet.",
+    "long_description": "Island Kit brings together Dynamic Island Live Activities, home screen themes, wallpapers, widgets, and virtual pets. Sign in with Apple or Google to back up supported preferences, pet and game progress, habitat photos, and widget configurations.",
+    "app_store_url": "",
+    "icon_url": "assets/image/island-kit-icon.png",
+    "screenshots": [
+      "assets/image/island-kit-screen-1.jpg",
+      "assets/image/island-kit-screen-2.jpg",
+      "assets/image/island-kit-screen-3.jpg",
+      "assets/image/island-kit-screen-4.jpg",
+      "assets/image/island-kit-screen-5.jpg",
+      "assets/image/island-kit-screen-6.jpg"
+    ],
+    "use_local_media": true,
+    "category": "Personalization",
+    "has_account": true,
+    "has_terms": true,
+    "has_support": true,
+    "published": false,
+    "status": "In Development",
+    "highlights": [
+      {
+        "title": "Style your Dynamic Island",
+        "description": "Choose a theme and start a Live Activity to display it on compatible iPhones."
+      },
+      {
+        "title": "Give your Home Screen a theme",
+        "description": "Browse matching wallpapers and app icons, and customize widgets for your Home Screen."
+      },
+      {
+        "title": "Care for a virtual pet",
+        "description": "Choose a companion, make its habitat your own, and play mini-games as you build progress."
+      }
+    ]
   }
 ]

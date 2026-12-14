@@ -308,7 +308,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!response.ok) throw new Error('apps.json could not be loaded');
       apps = await response.json();
     }
-    apps = apps.map(entry => ({ ...entry, icon_url: "", screenshots: [], ...(entry.published && window.STORE_MEDIA?.[entry.slug]) }));
+    apps = apps.map(entry => {
+      const storeMedia = entry.published && window.STORE_MEDIA?.[entry.slug];
+      return {
+        ...entry,
+        icon_url: storeMedia?.icon_url || (entry.use_local_media ? entry.icon_url : ''),
+        screenshots: storeMedia?.screenshots?.length ? storeMedia.screenshots : (entry.use_local_media ? entry.screenshots ?? [] : [])
+      };
+    });
     const app = apps.find(entry => entry.slug === slug);
     if (!app) throw new Error('App not found');
 
